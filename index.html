@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard & Onboarding</title>
+    <!-- Use Outfit font for a modern, sleek tech look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* App Color Scheme specified by user */
+            --primary: #DB291E;
+            --secondary: #E33125;
+            --tertiary: #2C4267;
+            
+            /* Extended palette */
+            --tertiary-light: #3D5A8C;
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            
+            /* The requested gradient for Next Step / Next Illustration */
+            --gradient-next: linear-gradient(135deg, var(--primary), var(--tertiary));
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            
+            /* Visual Excellence Shadows */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(44, 66, 103, 0.08), 0 4px 6px -4px rgba(44, 66, 103, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(44, 66, 103, 0.15), 0 8px 10px -6px rgba(44, 66, 103, 0.08);
+            --shadow-hover: 0 25px 30px -5px rgba(219, 41, 30, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding: 3rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            
+            /* Subtle radiant background */
+            background-image: 
+                radial-gradient(circle at top right, rgba(219, 41, 30, 0.04), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(44, 66, 103, 0.05), transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+        }
+        
+        header h1 {
+            color: var(--tertiary);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        /* ==========================================================================
+           STATISTICS CARDS WIDGET
+           ========================================================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 1;
+        }
+
+        /* Left border accent using main gradient */
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-next);
+            z-index: 2;
+            transition: width 0.3s ease;
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card:hover::before {
+            width: 8px;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--tertiary);
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            line-height: 1.1;
+        }
+
+        .stat-trend {
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(44, 66, 103, 0.08);
+            color: var(--tertiary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-trend.positive {
+            background: rgba(227, 49, 37, 0.1); 
+            color: var(--primary);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Card 1 Icon Theme */
+        .stat-card:nth-child(1) .stat-icon {
+            background: linear-gradient(135deg, rgba(219, 41, 30, 0.1), rgba(227, 49, 37, 0.1));
+            color: var(--primary);
+            box-shadow: inset 0 0 0 1px rgba(219, 41, 30, 0.15);
+        }
+
+        /* Card 2 Icon Theme */
+        .stat-card:nth-child(2) .stat-icon {
+            background: linear-gradient(135deg, rgba(44, 66, 103, 0.1), rgba(61, 90, 140, 0.1));
+            color: var(--tertiary);
+            box-shadow: inset 0 0 0 1px rgba(44, 66, 103, 0.15);
+        }
+
+        /* Card 3 Icon Theme (Primary Gradient) */
+        .stat-card:nth-child(3) .stat-icon {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(219, 41, 30, 0.25);
+        }
+
+        /* ==========================================================================
+           ONBOARDING ILLUSTRATIONS FLOW
+           ========================================================================== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--tertiary);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .onboarding-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            position: relative;
+        }
+
+        /* Gradient Connecting Line (Background) */
+        .onboarding-flow::before {
+            content: '';
+            position: absolute;
+            top: 130px; /* Align with middle of images */
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: var(--gradient-next);
+            z-index: 0;
+            opacity: 0.2;
+            border-radius: 10px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 2rem 1.5rem 2.5rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(219, 41, 30, 0.2);
+        }
+
+        /* Step Number Badge */
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-next); /* Using requested gradient */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 16px rgba(44, 66, 103, 0.2);
+            border: 6px solid var(--bg-color);
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover .step-number {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        /* 3D Illustration Wrapper */
+        .step-image-wrapper {
+            width: 100%;
+            height: 220px;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: linear-gradient(to bottom, #FFFFFF, var(--bg-color));
+            overflow: hidden;
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .step-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-card:hover .step-image {
+            transform: scale(1.08) translateY(-5px);
+        }
+
+        .step-title {
+            color: var(--tertiary);
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .step-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        /* Gradient Next Step Arrow Overlap */
+        .next-step-indicator {
+            position: absolute;
+            top: 115px; 
+            right: -30px;
+            width: 36px;
+            height: 36px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            z-index: 4;
+            color: var(--primary);
+        }
+        
+        .next-step-indicator i {
+            /* Requested gradient for next step */
+            background: var(--gradient-next);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.3rem;
+        }
+
+        .step-card:last-child .next-step-indicator {
+            display: none;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .onboarding-flow {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4rem 2rem;
+            }
+            .onboarding-flow::before {
+                display: none;
+            }
+            .next-step-indicator {
+                display: none;
+            }
+            /* Add connecting line for 2x2 grid */
+            .step-card:nth-child(1)::after, 
+            .step-card:nth-child(3)::after {
+                content: '\f105'; /* FontAwesome right chevron */
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                top: 50%;
+                right: -20px;
+                transform: translateY(-50%);
+                font-size: 1.5rem;
+                background: var(--gradient-next);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                z-index: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem;
+            }
+            .onboarding-flow {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-card:nth-child(1)::after, 
+            .step-card:nth-child(3)::after {
+                content: '\f107'; /* FontAwesome down chevron */
+                top: auto;
+                bottom: -35px;
+                right: 50%;
+                transform: translateX(50%);
+            }
+            .step-card:nth-child(2)::after {
+                content: '\f107'; /* FontAwesome down chevron */
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                bottom: -35px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 1.5rem;
+                background: var(--gradient-next);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                z-index: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Overview</h1>
+            <p>Welcome back! Let's get your prints ready.</p>
+        </header>
+
+        <!-- STATISTICS DOMAIN -->
+        <div class="stats-grid">
+            <!-- 1. Total Files -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Total Files</span>
+                    <div class="stat-value">
+                        1,428
+                        <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 12%</span>
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+            </div>
+
+            <!-- 2. Total Orders -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Total Orders</span>
+                    <div class="stat-value">
+                        386
+                        <span class="stat-trend"><i class="fa-solid fa-arrow-trend-up"></i> 5%</span>
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fa-solid fa-print"></i>
+                </div>
+            </div>
+
+            <!-- 3. Balance -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Balance</span>
+                    <div class="stat-value">
+                        $4,890
+                        <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 8%</span>
+                    </div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONBOARDING / HOW TO USE DOMAIN -->
+        <div class="section-title">
+            <h2>How to use the app</h2>
+            <p>Follow these four simple steps to get your documents printed and delivered seamlessly directly from our platform.</p>
+        </div>
+
+        <div class="onboarding-flow">
+            
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-image-wrapper">
+                    <!-- Image reference copied into assets -->
+                    <img src="./assets/upload_documents.png" alt="Upload your documents" class="step-image">
+                </div>
+                <h3 class="step-title">Upload your documents</h3>
+                <p class="step-desc">Users begin by securely uploading their PDF files to our cloud platform.</p>
+                <!-- Gradient color for next step indicated via icon inside the indicator -->
+                <div class="next-step-indicator">
+                    <i class="fa-solid fa-circle-chevron-right"></i>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-image-wrapper">
+                    <!-- Image reference copied into assets -->
+                    <img src="./assets/choose_preferences.png" alt="Choose your printing preferences" class="step-image">
+                </div>
+                <h3 class="step-title">Choose your printing preferences</h3>
+                <p class="step-desc">Select print type, paper size, binding, color, and more to perfectly match your needs.</p>
+                <div class="next-step-indicator">
+                    <i class="fa-solid fa-circle-chevron-right"></i>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-image-wrapper">
+                    <!-- Image reference copied into assets -->
+                    <img src="./assets/complete_payment.png" alt="Complete your payment online" class="step-image">
+                </div>
+                <h3 class="step-title">Complete your payment online</h3>
+                <p class="step-desc">Pay safely and instantly using our encrypted digital online payment gateways.</p>
+                <div class="next-step-indicator">
+                    <i class="fa-solid fa-circle-chevron-right"></i>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-image-wrapper">
+                    <!-- Image reference copied into assets -->
+                    <img src="./assets/receive_order.png" alt="Receive your order" class="step-image">
+                </div>
+                <h3 class="step-title">Receive your order</h3>
+                <p class="step-desc">Pick it up from our center locally or have it delivered right to your door.</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
